@@ -1,0 +1,58 @@
+- name: demo on filters/functions
+  hosts: ansibleservers
+  tasks: 
+  - name: print default variables
+    ansible.builtin.debug:
+     msg: "Hello {{course | default('Ansible')}}" #here course variable has not defind so in ansible by using default filter we can achieve varibales
+  
+  - name: print in uppercase
+    vars:
+      greetings: "hello ramesh"
+    ansible.builtin.debug:
+      msg: "My name is {{greetings | upper}}"
+
+  - name: print in lowercase
+    vars:
+      greetings: "HELLO RAMESH"
+    ansible.builtin.debug:
+      msg: "My name is {{greetings | lower}}"
+  #using filters to manipulte data-->google it
+  - name: print unique values
+    vars:
+      numbers: [1,2,3,45,643,4,643,53,5,7,7,5,7]
+    ansible.builtin.debug:
+      msg: "unique values of a numbers:{{numbers | unique}}"
+
+  - name: print minimum and maximum numbers
+    vars:
+      numbers: [1,2,3,45,643,4,643,53,5,7,7,5,7]
+    ansible.builtin.debug:
+      msg: "Min: {{numbers|min}}, Max: {{numbers| max}}"
+
+  - name: print map to dictionary
+    vars:
+      course:
+        name: "DevOps with AWS"
+        duration: 120
+        trainer: "Siva Kumar"
+    ansible.builtin.debug:
+     msg: "{{course|dict2items}}"
+
+  - name: print dictionary to map
+    vars:
+      course:
+        - {"key": "name","value": "DevOps with AWS"}
+        - {"key": "duration","value": "120"}
+        - {"key": "trainer","value": "Siva Kumar"}
+    ansible.builtin.debug:
+     msg: "{{course|items2dict}}"
+
+# to check ansible version--> ansible --version
+# For python buildtool is pip -->version know pip3.9
+# if required few library have to install related to it pakcages.
+# here we are installing library-[netaddr]  --> pip3.9 install netaddr
+
+#how to check ipaddress haivng or not?
+
+
+
