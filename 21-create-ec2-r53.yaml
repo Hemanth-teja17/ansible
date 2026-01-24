@@ -9,7 +9,7 @@
     - mysql
     - backend
     - frontend
-    zone: HemanthKumarsankar
+    zone: hemanthk.online
   tasks: 
   - name: creating ec2_servser in aws
     amazon.aws.ec2_instance:
@@ -41,7 +41,7 @@
       record: "{{item.item}}.{{zone}}" #mysql.HemanthKumarsankar
       type: A
       ttl: 1
-      value: "{{ item.instance[0].private-ip_address}}"
+      value: "{{ item.instances[0].private_ip_address}}"
     #In loop here results called as item from that intances we get into listinstance[0] we required private ips so we can give as .private-ip_address
       wait: true
       overwrite: true # this will over existing records
